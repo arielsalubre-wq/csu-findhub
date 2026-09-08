@@ -1,0 +1,22 @@
+{
+  "name": "csu-findhub",
+  "version": "1.0.0",
+  "description": "CSU FindHUB - Web-based Lost and Found Management System for Caraga State University",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "keywords": [
+    "lost-and-found",
+    "caraga-state-university",
+    "web-application",
+    "software-engineering"
+  ],
+  "author": "Group 5 - CKFV1: Precious Xyra E. Eco, Philip Cesar G. Tan Jr., Ariel S. Salubre",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5"
+  }
+}
