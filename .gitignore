@@ -16,3 +16,14 @@ Thumbs.db
 
 # Office lock files
 ~$*
+
+# Portfolio documents are kept locally (submitted as a PDF, not versioned)
+/01_Planning/
+/02_Requirements/
+/03_Design/
+/04_Development/
+/05_Testing/
+/06_Deployment/
+/Final System Files/
+/docs/
+/PORTFOLIO.md
