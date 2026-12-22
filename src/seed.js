@@ -20,10 +20,10 @@ function seedDemoData({ repos, services }) {
       role,
     });
 
-  const maria = mkUser('Maria Santos', 'student@csu.edu.ph', 'Student', 'BS Computer Science', '2023-00123', 'Student123!', 'student');
+  const precious = mkUser('Precious Xyra Eco', 'student@csu.edu.ph', 'Student', 'BS Computer Science', '2023-00123', 'Student123!', 'student');
   const juan = mkUser('Juan Dela Cruz', 'juan@csu.edu.ph', 'Student', 'BS Information Systems', '2022-00456', 'Student123!', 'student');
-  const jose = mkUser('Jose Rizal', 'personnel@csu.edu.ph', 'Staff', 'Office of Student Affairs', null, 'Personnel123!', 'personnel');
-  const andres = mkUser('Andres Bonifacio', 'admin@csu.edu.ph', 'Staff', 'ICT Office', null, 'Admin123!', 'admin');
+  const ariel = mkUser('Ariel Salubre', 'personnel@csu.edu.ph', 'Staff', 'Office of Student Affairs', null, 'Personnel123!', 'personnel');
+  const philip = mkUser('Philip Tan', 'admin@csu.edu.ph', 'Staff', 'ICT Office', null, 'Admin123!', 'admin');
 
   const lost = (user, input) => services.lostReport.create(user, input);
   const found = (user, input) => services.foundReport.create(user, input);
@@ -37,7 +37,7 @@ function seedDemoData({ repos, services }) {
     custodianInfo: 'Main Gate guard house',
   });
 
-  const phone = found(maria, {
+  const phone = found(precious, {
     title: 'Apple iPhone 13 (Blue)',
     category: 'Phone',
     description: 'Blue iPhone 13 with a clear case and a small crack on the screen protector. Lock screen shows a photo of a dog.',
@@ -46,18 +46,18 @@ function seedDemoData({ repos, services }) {
     custodianInfo: 'Office of Student Affairs (OSA)',
   });
 
-  lost(maria, {
+  lost(precious, {
     title: 'Scientific Calculator (Casio fx-991EX)',
     category: 'Electronics',
-    description: 'Casio fx-991EX ClassWiz calculator with a name sticker "M. Santos" on the back and a small scratch near the display.',
+    description: 'Casio fx-991EX ClassWiz calculator with a name sticker "P. Eco" on the back and a small scratch near the display.',
     location: 'Math Building, Room 204',
     dateOccurred: '2026-10-06',
   });
 
-  found(jose, {
-    title: 'Student ID - Maria Santos',
+  found(ariel, {
+    title: 'Student ID - Precious Xyra Eco',
     category: 'Wallet / ID',
-    description: 'CSU student ID card belonging to Maria Santos, BS Computer Science. Found near the return counter.',
+    description: 'CSU student ID card belonging to Precious Xyra Eco, BS Computer Science. Found near the return counter.',
     location: 'University Library, 2nd floor',
     dateOccurred: '2026-10-07',
     custodianInfo: 'Library front desk',
@@ -71,7 +71,7 @@ function seedDemoData({ repos, services }) {
     dateOccurred: '2026-10-08',
   });
 
-  const keys = found(jose, {
+  const keys = found(ariel, {
     title: 'Set of Keys with Green Keychain',
     category: 'Keys',
     description: 'Three keys on a ring with a green carabiner keychain. One key is labeled "Dorm 2".',
@@ -80,7 +80,7 @@ function seedDemoData({ repos, services }) {
     custodianInfo: 'Security Office',
   });
 
-  lost(maria, {
+  lost(precious, {
     title: 'Blue Umbrella',
     category: 'Umbrella',
     description: 'Navy blue folding umbrella with a wooden handle. Has a small tear on one panel.',
@@ -106,11 +106,11 @@ function seedDemoData({ repos, services }) {
   });
 
   const backpack = services.search.search({ q: 'Eastpak' }).items[0];
-  const backpackClaim = services.claim.submit(maria, backpack.id, {
+  const backpackClaim = services.claim.submit(precious, backpack.id, {
     evidenceDescription: 'The backpack is mine. It contains my red notebook with my name on the first page and the broken zipper pull I reported.',
     identifyingMarks: 'Broken front zipper pull, red notebook inside.',
   });
-  services.review.review(jose, backpackClaim.id, {
+  services.review.review(ariel, backpackClaim.id, {
     decision: 'approved',
     notes: 'Contents matched the claimant\'s description during the turnover interview.',
   });
@@ -119,13 +119,13 @@ function seedDemoData({ repos, services }) {
     evidenceDescription: 'The keys are mine. The green carabiner holds my dorm key labeled "Dorm 2".',
     identifyingMarks: 'Green carabiner keychain, key labeled Dorm 2.',
   });
-  services.review.review(jose, keysClaim.id, {
+  services.review.review(ariel, keysClaim.id, {
     decision: 'approved',
     notes: 'Claimant confirmed the dorm key tag at the Security Office.',
   });
-  services.record.changeStatus(jose, keys.id, 'returned', 'Keys turned over to the claimant.');
+  services.record.changeStatus(ariel, keys.id, 'returned', 'Keys turned over to the claimant.');
 
-  services.audit.log(andres.id, 'SYSTEM_INITIALIZED', 'system', null, 'Demo data seeded for CSU FindHUB.');
+  services.audit.log(philip.id, 'SYSTEM_INITIALIZED', 'system', null, 'Demo data seeded for CSU FindHUB.');
 }
 
 module.exports = { seedDemoData };
